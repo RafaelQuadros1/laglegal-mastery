@@ -1,0 +1,401 @@
+# Talents one item can learn, out of 24. Each talent uses one point.
+max-points: 10
+
+# Different items of the same tree each player may upgrade per day (resets at midnight). 0 = no limit.
+items-per-day: 0
+
+# Multiplies all vanilla XP gained by players. 1 = vanilla.
+xp-multiplier: 3
+
+# XP levels charged per talent.
+cost:
+  node: 8
+  corner: 25
+
+# Netherite scrap also charged by the weapon master (trident, spear, mace).
+scrap:
+  node: 1
+  corner: 3
+
+# Corner talents are this many times stronger.
+corner-multiplier: 3
+
+# Bonus of one regular talent.
+bonus:
+  damage: 0.3
+  attack_speed: 0.04
+  reach: 0.1
+  mining: 1.0
+  sweep: 0.06
+  durability: 0.04
+  lifesteal: 0.01
+  fortune: 0.04
+  blast: 0.015
+  timber: 0.05
+  execute: 0.03
+  projectile: 0.03
+  lightning: 0.02
+  charge: 0.04
+  smash: 0.04
+  shockwave: 0.03
+  # Fishing rod. pouch adds to fishing.bundle-chance.
+  bite: 0.025
+  double_catch: 0.02
+  pouch: 0.002
+  # Bow and crossbow.
+  longshot: 0.04
+  arrow_save: 0.03
+  multishot: 0.025
+  pierce: 0.04
+  # Hoe and shovel.
+  harvest: 0.05
+  replant: 0.1
+  reap: 0.03
+  dig_area: 0.015
+  find: 0.01
+  # Armor and shield. speed and jump are shares of the base value.
+  health: 0.4
+  armor: 0.3
+  toughness: 0.3
+  steady: 0.02
+  breathing: 0.3
+  speed: 0.012
+  safe_fall: 0.4
+  jump: 0.015
+  reflect: 0.05
+
+# Worlds where the blast never triggers, to protect builds.
+blast:
+  disabled-worlds: [hub, bosses, bosses_ilhas]
+
+# Fisher's stock: catches that do not fit in the inventory. Each level adds 27 slots; the list holds
+# the Ticket de Isca price of level 2, 3 and so on, and its size sets the maximum level.
+stock:
+  prices: [5, 10, 15, 20, 25, 30]
+
+# Fishing: chance (0.02 = 2%) of catching a bundle, and its contents as "material min max weight".
+# Each bundle makes 3 draws; a repeated draw is skipped. Every bundle also holds bait tickets.
+fishing:
+  bundle-chance: 0.02
+  tickets-per-bundle: 1
+  # Very rare catch: a trident with this many talents of the weapon master already learned.
+  trident-chance: 0.001
+  # Each Luck of the Sea level raises that chance by this share (0.25 = +25%).
+  trident-luck-bonus: 0.25
+  trident-talents-min: 2
+  trident-talents-max: 4
+  loot:
+    - "emerald 2 5 30"
+    - "iron_ingot 2 5 20"
+    - "experience_bottle 2 6 20"
+    - "amethyst_shard 2 4 15"
+    - "ender_pearl 1 1 8"
+    - "golden_apple 1 1 4"
+    - "diamond 1 1 3"
+  # Bundles caught while using a bait have much better contents.
+  loot_bread:
+    - "diamond 2 4 25"
+    - "emerald 10 20 25"
+    - "gold_ingot 8 16 20"
+    - "iron_block 2 4 15"
+    - "experience_bottle 12 24 10"
+    - "netherite_scrap 1 2 5"
+  loot_spider_eye:
+    - "gunpowder 12 20 20"
+    - "blaze_rod 4 8 15"
+    - "ghast_tear 2 4 10"
+    - "breeze_rod 3 6 10"
+    - "phantom_membrane 4 8 10"
+    - "ender_pearl 2 4 10"
+    - "shulker_shell 1 2 8"
+    - "wither_skeleton_skull 1 1 3"
+  loot_golden_carrot:
+    - "diamond 3 6 20"
+    - "netherite_scrap 1 3 15"
+    - "golden_apple 2 4 15"
+    - "heart_of_the_sea 1 1 12"
+    - "echo_shard 2 4 10"
+    - "nautilus_shell 3 6 10"
+    - "netherite_upgrade_smithing_template 1 1 3"
+    - "enchanted_golden_apple 1 1 3"
+
+# Bonus of each bait on the fisher's second page (0.15 = 15%).
+bait:
+  bread: 0.15
+  spider_eye: 0.10
+  golden_carrot: 0.02
+
+# How many baits one ticket buys.
+bait_per_ticket:
+  bread: 16
+  spider_eye: 16
+  golden_carrot: 8
+
+# Floating top of player kills in the lobby; remove the section to hide it.
+leaderboard:
+  world: hub
+  x: -6.47
+  y: 119.0
+  z: 7.55
+
+# Floating top of server level, same format.
+leaderboard-level:
+  world: hub
+  x: 7.50
+  y: 119.0
+  z: 7.48
+
+# Floating top of time played, same format.
+leaderboard-hours:
+  world: hub
+  x: 7.52
+  y: 119.0
+  z: -6.46
+
+# Floating top of deaths, same format.
+leaderboard-deaths:
+  world: hub
+  x: -6.42
+  y: 119.0
+  z: -6.51
+
+# Enchantment altar (a lodestone). Offerings dropped on it pay for one level, up to these caps.
+altar:
+  world: hub
+  x: 71
+  y: 105
+  z: 7
+  # Vanilla XP levels also paid; multiplied like the items.
+  xp-levels: 15
+  # Items for one level above vanilla, plus 16 lapis; both are multiplied for each further level.
+  costs:
+    sharpness: {diamond: 4, blaze_powder: 8}
+    smite: {diamond: 2, bone: 32}
+    bane_of_arthropods: {diamond: 2, string: 32}
+    power: {diamond: 4, arrow: 64}
+    efficiency: {diamond: 3, redstone: 32}
+    unbreaking: {diamond: 2, iron_ingot: 16}
+    fortune: {diamond: 12, emerald: 16}
+    looting: {diamond: 8, emerald: 16}
+    luck_of_the_sea: {nautilus_shell: 2, cod: 16}
+    lure: {nautilus_shell: 1, salmon: 16}
+    protection: {diamond: 8, obsidian: 16}
+    fire_protection: {magma_cream: 8, iron_ingot: 16}
+    blast_protection: {gunpowder: 16, obsidian: 8}
+    projectile_protection: {arrow: 32, iron_ingot: 16}
+    feather_falling: {feather: 32, slime_ball: 8}
+    respiration: {pufferfish: 4, prismarine_shard: 16}
+    fire_aspect: {blaze_rod: 6, magma_cream: 8}
+    knockback: {slime_ball: 16}
+    punch: {slime_ball: 16, string: 16}
+    sweeping_edge: {diamond: 2, iron_ingot: 32}
+    thorns: {cactus: 32, prismarine_crystals: 8}
+    soul_speed: {soul_sand: 32, gold_ingot: 16}
+    swift_sneak: {echo_shard: 2}
+    frost_walker: {blue_ice: 8}
+    impaling: {diamond: 2, prismarine_shard: 16}
+    loyalty: {ender_pearl: 6}
+    riptide: {nautilus_shell: 2, prismarine_crystals: 16}
+    quick_charge: {redstone: 32, string: 16}
+    piercing: {arrow: 64, iron_ingot: 16}
+    density: {breeze_rod: 6, diamond: 2}
+    breach: {breeze_rod: 6, obsidian: 8}
+    wind_burst: {breeze_rod: 12, diamond: 4}
+    lunge: {breeze_rod: 4, iron_ingot: 16}
+  caps:
+    sharpness: 10
+    smite: 10
+    bane_of_arthropods: 10
+    power: 10
+    efficiency: 10
+    unbreaking: 10
+    fortune: 5
+    looting: 5
+    luck_of_the_sea: 5
+    lure: 5
+    protection: 5
+    fire_protection: 6
+    blast_protection: 6
+    projectile_protection: 6
+    feather_falling: 6
+    respiration: 5
+    fire_aspect: 4
+    knockback: 3
+    punch: 3
+    sweeping_edge: 5
+    thorns: 5
+    soul_speed: 5
+    swift_sneak: 5
+    frost_walker: 3
+    impaling: 10
+    loyalty: 5
+    riptide: 4
+    quick_charge: 4
+    piercing: 7
+    density: 8
+    breach: 6
+    wind_burst: 4
+    lunge: 4
+
+# Training dummy that shows the damage of each hit; remove the section to hide it.
+dummy:
+  world: hub
+  x: 68.53
+  y: 105.0
+  z: 12.72
+  yaw: -178.65
+
+# Special abilities, one per weapon or tool, for players of this server level.
+abilities:
+  min-level: 50
+  # Chance of the on-hit and on-block abilities.
+  chance: 0.35
+  nether-stars: 1
+  xp-levels: 30
+  npc: {world: hub, x: 47.14, y: 105, z: 32.62, yaw: -176.7}
+
+# Boss arena. Loot lines are "material min max weight"; "ticket" is the fisher's bait ticket.
+arena:
+  world: bosses_ilhas
+  # The colosseums stand apart from the lobby; "count" of them are built ahead, more when all are busy.
+  fight-world: bosses_arenas
+  # Height of the island floors, and the seconds of preparation before the boss arrives.
+  floor-y: 100
+  solo-countdown: 15
+  group-countdown: 5
+  # Separate colosseums, each with its own fight, and how many players fit in one.
+  count: 12
+  players-per-arena: 4
+  # Share of the base health added for each extra player in a group.
+  health-per-extra-player: 0.5
+  # Where the warden that leads to the arena stands.
+  portal: {world: hub, x: 16.59, y: 116, z: -42.68, yaw: 39}
+  # Summoning needs this server level (1-50). summons-per-day limits each player; 0 = no limit.
+  min-level: 20
+  summons-per-day: 0
+  # Boss health and damage growth for each level of the summoner above the minimum.
+  health-per-level: 0.02
+  damage-per-level: 0.01
+  bosses:
+    golias:
+      name: "Golias"
+      type: zombie
+      icon: rotten_flesh
+      health: 340
+      damage: 10
+      scale: 3
+      xp: 200
+      abilities: [slam, pull]
+      rolls: 3
+      minions: {type: zombie, count: 4}
+      loot:
+        - "emerald 8 16 30"
+        - "iron_block 2 4 25"
+        - "diamond 1 3 15"
+        - "golden_apple 1 3 15"
+        - "ticket 1 3 15"
+    skeleton_king:
+      name: "Rei Esqueleto"
+      type: skeleton
+      icon: skeleton_skull
+      health: 383
+      damage: 8
+      scale: 2
+      xp: 250
+      abilities: [volley, meteor]
+      rolls: 3
+      minions: {type: stray, count: 3}
+      loot:
+        - "diamond 2 4 25"
+        - "experience_bottle 16 32 20"
+        - "amethyst_shard 6 12 20"
+        - "ticket 2 4 20"
+        - "trident 1 1 5"
+        - "netherite_scrap 1 2 10"
+    spider_queen:
+      name: "Rainha Aranha"
+      type: spider
+      icon: spider_eye
+      health: 468
+      damage: 12
+      scale: 2.5
+      xp: 300
+      abilities: [web, leap]
+      rolls: 4
+      minions: {type: cave_spider, count: 5}
+      loot:
+        - "diamond 2 5 30"
+        - "emerald 12 24 25"
+        - "netherite_scrap 1 3 20"
+        - "enchanted_golden_apple 1 1 5"
+        - "ticket 2 4 20"
+    devourer:
+      name: "Devorador"
+      type: ravager
+      icon: netherite_scrap
+      health: 765
+      damage: 18
+      scale: 1.5
+      xp: 500
+      abilities: [leap, slam]
+      rolls: 4
+      minions: {type: vindicator, count: 3}
+      loot:
+        - "netherite_scrap 2 4 30"
+        - "diamond 4 8 30"
+        - "totem_of_undying 1 1 10"
+        - "enchanted_golden_apple 1 2 10"
+        - "netherite_upgrade_smithing_template 1 1 10"
+        - "heavy_core 1 1 3"
+    ash_lord:
+      name: "Lorde das Cinzas"
+      type: wither_skeleton
+      icon: blaze_powder
+      health: 595
+      damage: 14
+      scale: 2.2
+      xp: 350
+      abilities: [fire, meteor]
+      rolls: 4
+      minions: {type: blaze, count: 4}
+      loot:
+        - "netherite_scrap 1 3 25"
+        - "diamond 3 6 30"
+        - "gold_block 2 5 20"
+        - "wither_skeleton_skull 1 1 10"
+        - "ticket 2 5 15"
+    archmage:
+      name: "Arquimago"
+      type: evoker
+      icon: totem_of_undying
+      health: 510
+      damage: 14
+      scale: 1.8
+      xp: 400
+      abilities: [lightning, levitate]
+      rolls: 4
+      minions: {type: vindicator, count: 3}
+      loot:
+        - "experience_bottle 32 48 25"
+        - "emerald_block 3 6 25"
+        - "totem_of_undying 1 1 15"
+        - "enchanted_golden_apple 1 1 10"
+        - "diamond 3 6 25"
+    abyss:
+      name: "O Abismo"
+      type: warden
+      icon: echo_shard
+      health: 870
+      damage: 24
+      scale: 1.2
+      xp: 800
+      abilities: [darkness, pull, meteor]
+      rolls: 5
+      minions: {type: skeleton, count: 3}
+      loot:
+        - "netherite_ingot 1 2 20"
+        - "diamond_block 1 3 25"
+        - "echo_shard 4 8 25"
+        - "heavy_core 1 1 10"
+        - "enchanted_golden_apple 1 2 10"
+        - "elytra 1 1 5"

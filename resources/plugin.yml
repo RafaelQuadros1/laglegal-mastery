@@ -1,0 +1,16 @@
+name: LagLegalMastery
+version: 1.0.0
+main: laglegal.mastery.MasteryPlugin
+api-version: '1.21'
+# Its world generator must exist before Multiverse loads the boss world.
+loadbefore: [Multiverse-Core]
+description: Weapon and tool talent trees at the blacksmith NPC
+commands:
+  overworld:
+    description: Volta para a sua última posição no Overworld (a partir do lobby)
+    aliases: [mundo]
+  pescaauto:
+    description: Liga ou desliga a pesca automática
+  kitmaestria:
+    description: Equipa um jogador com o melhor equipamento com maestria
+    permission: minecraft.command.give
